@@ -26,6 +26,23 @@ a directly verified factual error in an existing note (see
 - Do not create new DSH skills unless the user asks. Notes are the default
   product.
 
+## Scope, structure, and sources
+
+- Treat the user's suggested links as starting points, not as boundaries. Use
+  other credible primary sources when they improve the notes, and record which
+  sources were added.
+- You choose the structure. Split, merge, or reorganize notes when that makes
+  them easier to retrieve; update the domain README and `INDEX.md` after a
+  reorganization.
+- Add adjacent topics that clearly improve the requested domain. For a
+  substantial adjacent subject (a new note, tool, or library), flag it in the
+  report or ask the user before doing a deep study.
+- Record every resource the user suggested in the domain README, even if the
+  first pass only summarizes it.
+- If you discover a worthwhile tool or topic the user did not mention, mention
+  it in the report as a candidate for a later study rather than silently
+  expanding the scope.
+
 ## Workflow
 
 1. **Scope.** Identify the domain (language, library, tool, or practice) and
@@ -67,6 +84,7 @@ a directly verified factual error in an existing note (see
    Do not push; there is no remote yet.
 8. **Report.** In the final response give: the key takeaways (brief), files
    added/updated, commit hash, sources worth remembering, anything marked
-   `needs-recheck`, and any project-specific material you declined to store.
+   `needs-recheck`, any project-specific material you declined to store, and
+   optional follow-up topics you discovered.
 
 See `~/.dshlyn/README.md` for the store's full conventions.
