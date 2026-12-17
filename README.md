@@ -1,75 +1,136 @@
-# dshlyn — global DSH knowledge store
+# dsh-global-context
 
-`~/.dshlyn` is a user-global, project-agnostic store of durable knowledge for
-DeepSeek Harness sessions: languages, libraries, frameworks, tools, and
-engineering practices learned across projects.
+A persistent, user-global knowledge base for DeepSeek Harness (DSH).
 
-## How it is wired into DSH
+DSH sessions constantly learn from official documentation. This repository keeps
+that reusable knowledge in one place, so future sessions can apply what earlier
+sessions studied instead of starting from zero. It is plain Markdown plus one
+small DSH skill; Git is the history. The local checkout is normally
+`~/.dshlyn` (the directory name predates the repository name).
 
-- `~/.dsh/AGENTS.md` → `~/.dshlyn/AGENTS.md`: the router loaded into every
-  session. It says when to consult this store and when writing is allowed.
-- `~/.dsh/skills` → `~/.dshlyn/skills`: DSH's global skill root. Skills here
-  are advertised to every session; `learn` is the entry point for study
-  requests and is user-invocable as `/learn <topic>`.
+**This file is for humans.** If you are an AI agent, read
+[AGENT_README.md](AGENT_README.md) instead.
 
-`README.md` and `INDEX.md` are reference material; they are not loaded into
-sessions automatically.
+## What it does
 
-## Layout
+- Stores project-agnostic notes about languages, libraries, tools, and
+  engineering practices. The current domains are Rust and web development.
+- Loads a small router (`AGENTS.md`) into every DSH session. The router tells
+  the agent when to consult the notes and when it may write to them.
+- Provides a `/learn` skill. Ask the agent to learn something and it researches
+  official sources, writes focused notes, updates the indexes, commits, and
+  pushes.
+- Refreshes stale notes when a project uses a materially newer version of a
+  covered library or tool, before the agent relies on the old notes.
+- Keeps this knowledge separate from project-specific memory. Project
+  architecture, internal APIs, and deployment details belong in that project's
+  own notes, not here.
+
+## Requirements
+
+- DeepSeek Harness (DSH)
+- Git
+- A shell that can create symlinks (Linux, macOS, or WSL)
+
+## Install
+
+Clone the store to the path the DSH instructions use:
+
+```bash
+git clone https://github.com/Saplyn/dsh-global-context.git ~/.dshlyn
+```
+
+Wire it into DSH with two symlinks:
+
+```bash
+mkdir -p ~/.dsh
+ln -s ~/.dshlyn/AGENTS.md ~/.dsh/AGENTS.md
+ln -s ~/.dshlyn/skills ~/.dsh/skills
+```
+
+If `~/.dsh/AGENTS.md` or `~/.dsh/skills` already exists, back it up and merge
+deliberately instead of overwriting it. If `~/.dshlyn` already exists, use
+`git pull` there instead of cloning over it.
+
+Start a new DSH session. The router is loaded automatically, and `/learn` is
+available as a global skill. The only entries added to `~/.dsh` are these two
+symlinks; all store content stays in `~/.dshlyn`.
+
+## Use
+
+Ask the agent to learn something, with natural language or the skill:
+
+```text
+/learn Rust patterns
+```
+
+```text
+learn the current Vue Router API
+```
+
+The agent will research current official documentation, write or update notes
+under `knowledge/<domain>/`, update the indexes, and commit the result. You can
+also ask the agent to update a specific note or to re-check a version.
+
+You do not need a special command to recall knowledge. For substantive work on
+a covered technology, the global router makes the agent read the relevant
+domain notes before planning or editing code.
+
+You can edit the Markdown files directly; they are ordinary notes. If you
+change files by hand, commit and push them like any other change.
+
+## How updates work
+
+- Explicit learning requests are written through the `learn` skill.
+- If a project uses a major version or several minor releases newer than a
+  note's documented version, the agent checks current official docs and
+  refreshes the stale note before relying on it.
+- A directly verified factual error in a note may be corrected immediately.
+- Each learning/update session commits its changes and pushes them to this
+  repository. If a push fails, the commit remains local for a retry.
+- The repository is public. Do not ask this store to learn secrets, credentials,
+  or confidential project internals.
+
+## Repository layout
 
 ```text
 ~/.dshlyn/
+├── README.md              # this human guide
+├── AGENT_README.md        # agent-facing conventions and maintenance
 ├── AGENTS.md              # always-loaded router
-├── README.md              # this file
-├── INDEX.md               # domain → location map; read by sessions
+├── INDEX.md               # domain → location map
 ├── knowledge/
 │   └── <domain>/
-│       ├── README.md      # scope, topic index, related links
+│       ├── README.md      # scope and topic index
 │       └── <topic>.md     # focused, curated notes
 └── skills/
-    ├── learn/SKILL.md     # research → notes → index → commit workflow
-    └── <procedure>/SKILL.md   # promoted procedural skills (on request)
+    ├── learn/SKILL.md     # research → notes → index → commit → push
+    └── <procedure>/SKILL.md   # promoted procedural skills, on request
 ```
 
-## Note conventions
+The current domain notes are:
 
-- One directory per domain, named after the language, library, or tool in
-  lowercase kebab-case (`rust`, `surrealdb`, `nuxt-ui`).
-- Every domain has a `README.md` listing what it covers and each topic file.
-- Topic files are focused and named in kebab-case.
-- Notes are in English. Prefer concise, actionable conclusions over raw
-  excerpts; cite where things came from.
-- Start each topic file with a header like:
+| Domain | Notes |
+|---|---|
+| Rust | [Rust README](knowledge/rust/README.md) — language, ownership, errors, patterns, async, Cargo, unsafe, edition 2024, resources |
+| Web development | [Web README](knowledge/web/README.md) — Vue/Nuxt, runtimes and packages, Vite, TypeScript, testing, Tailwind, Nuxt UI, browser automation, visuals |
 
-  ```markdown
-  > Last verified: 2026-12-17 · Applies to: Rust 1.85+ · Status: verified
-  > Sources: [The Rust Book](https://doc.rust-lang.org/book/), [std docs](https://doc.rust-lang.org/std/)
-  ```
+## Using it with another agent
 
-  `Status` is `verified` (checked against primary sources) or
-  `needs-recheck` (unverified, inferred, or version-sensitive). Use inline
-  citations when a claim is non-obvious or contested.
-- Update `Last verified` when you re-verify a note.
-- Use relative links inside the store; use full URLs for external sources.
-- Notes are guidance, not authority over current code or official docs.
-- Never store secrets, credentials, tokens, or confidential project internals.
+The knowledge is plain Markdown, so other agents can read it directly. Point
+your agent's global instruction loader at `AGENTS.md` (or copy its rules), and
+give it access to `INDEX.md` and `knowledge/`. The `learn` workflow is written
+as a DSH skill; other agents can still follow
+[skills/learn/SKILL.md](skills/learn/SKILL.md) manually if they have equivalent
+tools.
 
-## Maintenance
+## Using it as your own
 
-- `INDEX.md` is the entry point sessions use. Add one row per domain and keep
-  the `Covers` column rich enough to recognize relevant tasks.
-- New or moved topic files must be reflected in the domain README.
-- Learning is explicit, except for version-drift refreshes and directly
-  verified factual corrections (see `AGENTS.md`). Use the `learn` skill for
-  study requests.
-- Before relying on a note whose library or tool version is materially newer
-  in the current project (a new major or several minor releases), check the
-  current official docs, refresh the stale note, and report the refresh.
-- Skills are advertised to every session. Add or promote them only when the
-  user asks.
-- Each learning session should commit its changes. The repository is local
-  for now; a remote will be added later.
+This is a personal knowledge base, but the structure is portable. Fork the
+repository, change the remote, and let your own DSH sessions grow it. The
+content is ordinary Markdown, so you can remove domains, add your own, or edit
+the router. Keep the local checkout at `~/.dshlyn` unless you also update the
+paths in `AGENTS.md`, `AGENT_README.md`, and the skills.
 
-## History
-
-The repository is the audit trail: `git log` shows what was learned and when.
+Agent-facing conventions and maintenance rules are in
+[AGENT_README.md](AGENT_README.md).

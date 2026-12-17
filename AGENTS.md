@@ -1,6 +1,8 @@
 # Global knowledge
 
 Durable, project-agnostic knowledge for DSH sessions is stored at `~/.dshlyn/`.
+Layout, conventions, and sync rules are documented in
+`~/.dshlyn/AGENT_README.md`.
 
 ## Before substantive work
 
@@ -36,6 +38,9 @@ Add or update knowledge when:
 
 Do not record unrelated new lessons during ordinary work. When refreshing a
 note, update only what current sources show is stale, and report what changed.
+
+After any store update, commit it with a clear message and push to `origin`.
+Do not force-push. If the push fails, leave the commit local and report it.
 
 ## Boundaries
 
