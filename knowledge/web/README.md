@@ -100,6 +100,7 @@ Local toolchain at verification: Node 26.13.1, npm 11.20.0, Bun 1.4.4, Deno
 | [nuxt.md](nuxt.md) | Nuxt app structure, data fetching, server routes, rendering |
 | [tailwindcss.md](tailwindcss.md) | Tailwind v4 setup, theme, class detection, variants |
 | [nuxt-ui.md](nuxt-ui.md) | Nuxt UI components, theming, icons, forms, SSR |
+| [nuxt-ui-tooling.md](nuxt-ui-tooling.md) | Theme Studio and export, official `nuxt-ui` skill, browser Ask, MCP, Markdown docs |
 | [testing.md](testing.md) | Vitest, Vue Test Utils, Nuxt tests, test strategy |
 | [browser-automation.md](browser-automation.md) | Playwright, Puppeteer, locators, fixtures, CI |
 | [animejs.md](animejs.md) | Anime.js animation, timelines, stagger, scope |
@@ -169,6 +170,9 @@ and release notes.
 [TypeScript](https://www.typescriptlang.org/), [Vitest](https://vitest.dev/),
 [Vue Test Utils](https://test-utils.vuejs.org/), and
 [Nuxt UI](https://ui.nuxt.com/) were studied after the initial pass.
+For Nuxt UI tooling, see the official [Theme Studio](https://ui.nuxt.com/theme),
+[Skills guide](https://ui.nuxt.com/docs/getting-started/ai/skills), and
+[MCP guide](https://ui.nuxt.com/docs/getting-started/ai/mcp).
 
 ## Adjacent topics not covered yet
 

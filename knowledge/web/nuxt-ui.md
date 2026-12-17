@@ -144,10 +144,9 @@ Nuxt UI module setup.
   See [typescript.md](typescript.md).
 - Nuxt UI runs inside the Nuxt SSR pipeline. Guard browser-only component code
   as usual and avoid initial-render nondeterminism.
-- Nuxt UI documents its full API and examples in machine-readable form: append
-  `.md` to documentation URLs, use [llms.txt](https://ui.nuxt.com/llms.txt),
-  or use its MCP server at `https://ui.nuxt.com/mcp`. Prefer the component API
-  pages over memory for exact props, slots, and events.
+- For exact props, slots, and events, check the installed version's types and
+  component docs. See [Nuxt UI tooling](nuxt-ui-tooling.md) for the official
+  skill, Theme Studio, browser Ask, MCP, and raw Markdown docs.
 
 ## Sources
 
