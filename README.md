@@ -16,8 +16,9 @@ small DSH skill; Git is the history. The local checkout is normally
 - Stores project-agnostic notes about languages, libraries, tools, and
   engineering practices. The current domains are Rust, Tauri, SQL/SQLite, web
   development, and Git conventions.
-- Loads a small router (`AGENTS.md`) into every DSH session. The router tells
-  the agent when to consult the notes and when it may write to them.
+- Gives agents a choice of two ways to find notes: the optional `dsh-knowledge`
+  plugin or the standalone [router](AGENTS.md). Both keep the Markdown files
+  as the source of truth.
 - Provides a `/learn` skill. Ask the agent to learn something and it researches
   official sources, writes focused notes, updates the indexes, commits, and
   pushes.
@@ -27,35 +28,53 @@ small DSH skill; Git is the history. The local checkout is normally
   architecture, internal APIs, and deployment details belong in that project's
   own notes, not here.
 
-## Requirements
-
-- DeepSeek Harness (DSH)
-- Git
-- A shell that can create symlinks (Linux, macOS, or WSL)
-
 ## Install
 
-Clone the store to the path the DSH instructions use:
+Clone the store with Git. If you plan to publish your own edits, clone your
+fork instead. The examples use a shell with symlink support (Linux, macOS,
+or WSL); an agent with direct file access can also read the notes as-is.
 
 ```bash
 git clone https://github.com/Saplyn/dsh-global-context.git ~/.dshlyn
 ```
 
-Wire it into DSH with two symlinks:
+If `~/.dshlyn` is already a checkout, use `git pull --ff-only` there instead.
+For `/learn`, link the skills directory **once**, with either setup below:
 
 ```bash
 mkdir -p ~/.dsh
-ln -s ~/.dshlyn/AGENTS.md ~/.dsh/AGENTS.md
 ln -s ~/.dshlyn/skills ~/.dsh/skills
 ```
 
-If `~/.dsh/AGENTS.md` or `~/.dsh/skills` already exists, back it up and merge
-deliberately instead of overwriting it. If `~/.dshlyn` already exists, use
-`git pull` there instead of cloning over it.
+Check existing paths first. If you already have a skills directory, link only
+`skills/learn` into it. Don't replace existing skills or global instructions.
 
-Start a new DSH session. The router is loaded automatically, and `/learn` is
-available as a global skill. The only entries added to `~/.dsh` are these two
-symlinks; all store content stays in `~/.dshlyn`.
+### Option A: DSH with the dsh-knowledge plugin
+
+In DSH Web, open **Plugins → Add plugin** and select a local checkout of the
+separate `dsh-knowledge` bundle. It reads `~/.dshlyn` by default. Open
+**Knowledge** in the sidebar to search notes, browse by domain, inspect sources
+and see validation issues. The panel is read-only; agent tools can also
+validate and save notes. The plugin never runs Git or publishes anything.
+
+Ask the agent to run `knowledge_status` and read a known topic. Once verified,
+if `~/.dsh/AGENTS.md` is a symlink to this store's `AGENTS.md`, move just that
+link aside as a backup. The plugin then supplies routing guidance in sessions
+with its tools. Keep the skills link. Start a fresh session to check the switch.
+
+### Option B: DSH without the plugin
+
+If the path is free, link the standalone router (or merge its instructions
+into your existing global instructions):
+
+```bash
+ln -s ~/.dshlyn/AGENTS.md ~/.dsh/AGENTS.md
+```
+
+Start a new session. The router points agents to [INDEX.md](INDEX.md), then
+the relevant domain and topic files. To roll back from the plugin, restore
+the original router link or use the command above, then disable the plugin.
+No conversion, database, or plugin-specific export is required.
 
 ## Use
 
@@ -87,8 +106,9 @@ change files by hand, commit and push them like any other change.
   note's documented version, the agent checks current official docs and
   refreshes the stale note before relying on it.
 - A directly verified factual error in a note may be corrected immediately.
-- Each learning/update session commits its changes and pushes them to this
-  repository. If a push fails, the commit remains local for a retry.
+- The agent following this store's `/learn` workflow reviews, commits and
+  pushes its intended changes separately from the plugin. If a push fails,
+  the commit remains local for a retry.
 - Commit messages follow Conventional Commits 1.0.0 (documented in the
   [Git notes](knowledge/git/README.md)). History rewrites and force-pushes
   happen only when you explicitly request them.
@@ -101,7 +121,7 @@ change files by hand, commit and push them like any other change.
 ~/.dshlyn/
 ├── README.md              # this human guide
 ├── AGENT_README.md        # agent-facing conventions and maintenance
-├── AGENTS.md              # always-loaded router
+├── AGENTS.md              # standalone router for external wiring
 ├── INDEX.md               # domain → location map
 ├── knowledge/
 │   └── <domain>/

@@ -51,9 +51,11 @@ a directly verified factual error in an existing note (see
 1. **Scope.** Identify the domain (language, library, tool, or practice) and
    the topic. If it is clearly project-specific, stop and flag it. Ask the
    user only if the target or scope is genuinely ambiguous.
-2. **Check what exists.** Read `~/.dshlyn/INDEX.md`, then the matching domain
-   `README.md` and relevant topic notes. Update existing files instead of
-   creating duplicates. If the request came from a project, compare the
+2. **Check what exists.** With `dsh-knowledge`, use `knowledge_status` or
+   `knowledge_search`, then `knowledge_read` for `domain/README` and relevant
+   `domain/topic` IDs. Without those tools, read `~/.dshlyn/INDEX.md`, the
+   matching domain `README.md` and topic notes directly. Update existing
+   files instead of creating duplicates. For a project request, compare the
    project's actual versions with the existing notes; a materially newer
    version triggers the version-drift refresh in `~/.dshlyn/AGENTS.md`.
 3. **Research.** Use web search/fetch when available. Prefer primary sources:
@@ -63,7 +65,7 @@ a directly verified factual error in an existing note (see
    Note versions and dates. If you cannot verify something, mark it
    `needs-recheck` rather than asserting it.
 4. **Write the notes.** Create or update files under
-   `~/.dshlyn/knowledge/<domain>/`. Every topic file starts with:
+   `~/.dshlyn/knowledge/<domain>/`. Give each topic a `# Title` followed by:
 
    ```markdown
    > Last verified: YYYY-MM-DD · Applies to: <versions or "any"> · Status: verified
@@ -74,7 +76,15 @@ a directly verified factual error in an existing note (see
    specific claims inline when non-obvious. Keep each note focused; split
    broad subjects into several topic files. Use relative links to related
    notes. Update `Last verified` when you re-verify a note.
-5. **Update indexes.** Add or update the domain's `README.md` (scope plus a
+   If `knowledge_update` is available for this store, validate the complete
+   note with `dryRun: true`, using `revision` from a full `knowledge_read`
+   (follow pagination) or `new` for a new topic. Supply `summary` for the
+   topic and `covers` for the entire domain when adding or changing those
+   cells. Check the paths, then repeat with the original revision and
+   `dryRun: false`. Re-read and reconcile conflicts. Never bypass a file
+   policy denial. Without the plugin, edit the Markdown directly.
+5. **Update indexes.** Check the plugin-maintained entries or, for manual
+   edits, add or update the domain's `README.md` (scope plus a
    topic table) and the matching row in `~/.dshlyn/INDEX.md`. Domain READMEs
    link topic files relative to the domain directory; `INDEX.md` links domain
    READMEs relative to the store root. The `Covers` column should include the
@@ -84,8 +94,10 @@ a directly verified factual error in an existing note (see
    `~/.dshlyn/skills/<name>/SKILL.md` with frontmatter `name` and `description`
    (kebab-case name; the description says when to use it), a concise procedure,
    and links to the supporting notes. Do not create skills unprompted.
-7. **Commit and push.** Stage the changes in `~/.dshlyn` and commit using
-   [Conventional Commits](~/.dshlyn/knowledge/git/conventional-commits.md).
+7. **Commit and push.** The plugin never runs Git. Unless the user specifies
+   otherwise, review the diff in `~/.dshlyn`, stage only this session's
+   intended changes, and commit using
+   [Conventional Commits](../../knowledge/git/conventional-commits.md).
    Use `docs(<domain>): add <topic> notes` or
    `docs(<domain>): refresh <topic> for <version>` for knowledge,
    `fix(<domain>): ...` for verified factual corrections, `docs(workflow): ...`
