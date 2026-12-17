@@ -59,9 +59,12 @@ sessions automatically.
 - `INDEX.md` is the entry point sessions use. Add one row per domain and keep
   the `Covers` column rich enough to recognize relevant tasks.
 - New or moved topic files must be reflected in the domain README.
-- Learning is explicit: only write when the user asks to learn, study,
-  research, or remember something, or to correct a directly verified factual
-  error. Use the `learn` skill.
+- Learning is explicit, except for version-drift refreshes and directly
+  verified factual corrections (see `AGENTS.md`). Use the `learn` skill for
+  study requests.
+- Before relying on a note whose library or tool version is materially newer
+  in the current project (a new major or several minor releases), check the
+  current official docs, refresh the stale note, and report the refresh.
 - Skills are advertised to every session. Add or promote them only when the
   user asks.
 - Each learning session should commit its changes. The repository is local

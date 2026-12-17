@@ -12,9 +12,10 @@ a directly verified factual error in an existing note (see
 
 ## Ground rules
 
-- Store only reusable, project-agnostic knowledge. If the request is clearly
-  tied to one project's architecture, internal APIs, environment, or local
-  setup, do not add it here; tell the user it is project-specific.
+- Store only reusable, project-agnostic knowledge. Project-specific
+  architecture, internal APIs, and one-project setup do not belong here; a
+  user-global environment or toolchain fact that affects work across projects
+  may be recorded in the relevant domain note.
 - Never write secrets, credentials, tokens, or confidential project internals.
 - Write notes in English. Technical names, code, errors, and quotations stay
   as-is.
@@ -42,6 +43,8 @@ a directly verified factual error in an existing note (see
 - If you discover a worthwhile tool or topic the user did not mention, mention
   it in the report as a candidate for a later study rather than silently
   expanding the scope.
+- Durable machine or toolchain facts that affect commands (for example, a Node
+  version manager) belong in the relevant domain note, not in project notes.
 
 ## Workflow
 
@@ -50,7 +53,9 @@ a directly verified factual error in an existing note (see
    user only if the target or scope is genuinely ambiguous.
 2. **Check what exists.** Read `~/.dshlyn/INDEX.md`, then the matching domain
    `README.md` and relevant topic notes. Update existing files instead of
-   creating duplicates.
+   creating duplicates. If the request came from a project, compare the
+   project's actual versions with the existing notes; a materially newer
+   version triggers the version-drift refresh in `~/.dshlyn/AGENTS.md`.
 3. **Research.** Use web search/fetch when available. Prefer primary sources:
    official documentation, source repositories, RFCs, release notes, and
    official guides. Use secondary sources only for context. When sources

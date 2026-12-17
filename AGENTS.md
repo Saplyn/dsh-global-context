@@ -11,7 +11,14 @@ store covers it:
 1. Read `~/.dshlyn/INDEX.md`.
 2. If a matching domain exists, read its README and the relevant topic notes
    before acting.
-3. If the store does not cover the domain, continue normally.
+3. Compare the project's actual versions (manifests, lockfiles, runtime,
+   package metadata) with the note's `Applies to` line and last-verified date.
+   If the project is materially newer — a new major version, or several minor
+   releases — check the current official documentation and release notes
+   first. If the note is stale, update it (and its header) before relying on
+   it, then report the refresh. Fast-moving ecosystems such as JavaScript/web
+   require this check often.
+4. If the store does not cover the domain, continue normally.
 
 Notes are distilled guidance, not authority over current code, current
 official documentation, or the user's instructions. Verify version-specific
@@ -19,13 +26,16 @@ claims when it matters.
 
 ## When to learn
 
-Add or update knowledge only when the user explicitly asks to learn, study,
-research, or remember something. Use the `learn` skill for that workflow.
-Do not record new lessons during ordinary work.
+Add or update knowledge when:
 
-If a note is directly contradicted by current code or an authoritative
-source, correct that specific factual error immediately and report it in
-the final response.
+- the user explicitly asks to learn, study, research, or remember something
+  (use the `learn` skill);
+- a version refresh is required by step 3 above; or
+- a note is directly contradicted by current code or an authoritative source
+  (correct that specific error).
+
+Do not record unrelated new lessons during ordinary work. When refreshing a
+note, update only what current sources show is stale, and report what changed.
 
 ## Boundaries
 
