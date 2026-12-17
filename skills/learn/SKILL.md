@@ -84,12 +84,18 @@ a directly verified factual error in an existing note (see
    `~/.dshlyn/skills/<name>/SKILL.md` with frontmatter `name` and `description`
    (kebab-case name; the description says when to use it), a concise procedure,
    and links to the supporting notes. Do not create skills unprompted.
-7. **Commit and push.** Stage the changes in `~/.dshlyn` and commit with a
-   message like `learn: <topic>` or `update: <topic>`. Make one commit per
-   learning session. Push to `origin` (the public GitHub repository). If the
-   push is rejected because the remote moved, reconcile before retrying; do
-   not force-push. If the push fails, report it and leave the commit local for
-   a retry.
+7. **Commit and push.** Stage the changes in `~/.dshlyn` and commit using
+   [Conventional Commits](~/.dshlyn/knowledge/git/conventional-commits.md).
+   Use `docs(<domain>): add <topic> notes` or
+   `docs(<domain>): refresh <topic> for <version>` for knowledge,
+   `fix(<domain>): ...` for verified factual corrections, `docs(workflow): ...`
+   for agent-instruction updates, and `chore(store): ...` for maintenance.
+   Make one commit per learning session. Push to `origin` (the public GitHub
+   repository). If the push is rejected because the remote moved, reconcile
+   before retrying; do not force-push unless the user explicitly requests a
+   history rewrite. When asked to rewrite, verify the remote and use
+   `--force-with-lease`. If the push fails, report it and leave the commit
+   local for a retry.
 8. **Report.** In the final response give: the key takeaways (brief), files
    added/updated, commit hash and push status, sources worth remembering,
    anything marked `needs-recheck`, any project-specific material you declined

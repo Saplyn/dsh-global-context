@@ -92,15 +92,21 @@ the `~/.dsh...` paths to your runtime.
   note, and report the refresh.
 - Skills are advertised to every session. Add or promote them only when the
   user asks.
-- After any store update, commit the change with a clear message and push it
-  to `origin`. Make one commit per learning session. Do not force-push. If a
-  push fails, report it and leave the local commit for a retry.
+- After any store update, commit and push it to `origin`. Make one commit per
+  learning session. If a push fails, report it and leave the local commit for a
+  retry.
+- Commit messages follow [Conventional Commits 1.0.0](knowledge/git/conventional-commits.md):
+  use `docs(<domain>)` for knowledge notes, `fix(<domain>)` for verified
+  factual corrections, `docs(workflow)` for agent-instruction updates, and
+  `chore(store)` for maintenance.
 
 ## Remote and sync
 
 - Remote: `https://github.com/Saplyn/dsh-global-context.git` (public).
 - Pull or rebase before a new learning session if the remote may have changed.
-- Never rewrite pushed history. If the remote moved, reconcile before pushing.
+- Do not rewrite pushed history unless the user explicitly requests a history
+  rewrite. If the remote moved, reconcile before pushing. When asked to
+  rewrite, verify the remote and use `--force-with-lease`.
 - Treat every commit and push as publication: do not add secrets or
   confidential project information.
 

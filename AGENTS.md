@@ -39,8 +39,13 @@ Add or update knowledge when:
 Do not record unrelated new lessons during ordinary work. When refreshing a
 note, update only what current sources show is stale, and report what changed.
 
-After any store update, commit it with a clear message and push to `origin`.
-Do not force-push. If the push fails, leave the commit local and report it.
+After any store update, commit and push to `origin` using Conventional Commits:
+`docs(<domain>)` for knowledge notes, `fix(<domain>)` for verified factual
+corrections, `docs(workflow)` for agent instructions, and `chore(store)` for
+maintenance (see `~/.dshlyn/knowledge/git/conventional-commits.md`). Do not
+force-push unless the user explicitly requests a history rewrite; when asked,
+verify the remote and use `--force-with-lease`. If the push fails, leave the
+commit local and report it.
 
 ## Boundaries
 

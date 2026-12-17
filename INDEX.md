@@ -3,4 +3,5 @@
 | Domain | Covers | Entry point |
 |---|---|---|
 | `rust` | Rust language, ownership and borrowing, lifetimes, types, traits, errors, iterators, patterns, async/concurrency, Cargo/tooling, unsafe/FFI, edition 2024, release tracking, crate discovery | [rust/README.md](knowledge/rust/README.md) |
+| `git` | Git, Conventional Commits, commit types and scopes, breaking changes, footers, semantic versioning, commit tooling | [git/README.md](knowledge/git/README.md) |
 | `web` | Web development: Vue, Vue Router, Pinia, Nuxt, Nuxt UI, Node/Bun/Deno, npm/JSR, Vite, TypeScript, Tailwind CSS, Vitest, Vue Test Utils, Playwright/Puppeteer, Anime.js, Icones/Iconify, Mermaid, JavaScript ecosystem | [web/README.md](knowledge/web/README.md) |

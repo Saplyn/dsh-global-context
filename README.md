@@ -14,7 +14,8 @@ small DSH skill; Git is the history. The local checkout is normally
 ## What it does
 
 - Stores project-agnostic notes about languages, libraries, tools, and
-  engineering practices. The current domains are Rust and web development.
+  engineering practices. The current domains are Rust, web development, and Git
+  conventions.
 - Loads a small router (`AGENTS.md`) into every DSH session. The router tells
   the agent when to consult the notes and when it may write to them.
 - Provides a `/learn` skill. Ask the agent to learn something and it researches
@@ -88,6 +89,9 @@ change files by hand, commit and push them like any other change.
 - A directly verified factual error in a note may be corrected immediately.
 - Each learning/update session commits its changes and pushes them to this
   repository. If a push fails, the commit remains local for a retry.
+- Commit messages follow Conventional Commits 1.0.0 (documented in the
+  [Git notes](knowledge/git/README.md)). History rewrites and force-pushes
+  happen only when you explicitly request them.
 - The repository is public. Do not ask this store to learn secrets, credentials,
   or confidential project internals.
 
@@ -113,6 +117,7 @@ The current domain notes are:
 | Domain | Notes |
 |---|---|
 | Rust | [Rust README](knowledge/rust/README.md) — language, ownership, errors, patterns, async, Cargo, unsafe, edition 2024, resources |
+| Git | [Git README](knowledge/git/README.md) — Conventional Commits, commit types and scopes, breaking changes, footers, SemVer mapping |
 | Web development | [Web README](knowledge/web/README.md) — Vue/Nuxt, runtimes and packages, Vite, TypeScript, testing, Tailwind, Nuxt UI, browser automation, visuals |
 
 ## Using it with another agent
