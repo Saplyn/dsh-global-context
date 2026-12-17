@@ -5,10 +5,8 @@
 
 ## Review the native boundary
 
-1. For an official plugin, check target support and its install guide. Use
-   the CLI where supported (e.g. `npx tauri add dialog`), then inspect the
-   Rust plugin initialization, JS dependency and capability changes. A JS
-   import alone doesn't register a native plugin.
+1. For a plugin, check target support and review the Rust registration, JS
+   dependency and capability changes. See [plugin setup](plugins.md).
 2. A **permission** allows or denies commands and can limit their scope. A
    **capability** assigns permissions to matching windows/webviews. Grant
    only the operations and paths each view needs. Keep remote content out

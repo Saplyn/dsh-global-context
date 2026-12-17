@@ -13,7 +13,9 @@ but makes the target OS and webview part of your compatibility matrix.
 |---|---|
 | [Project setup](setup.md) | Prerequisites, scaffolding, existing Vue/Vite or Nuxt apps, development vs packaged assets |
 | [Rust and frontend communication](ipc.md) | Commands, invoke, errors, shared state, events and channels |
-| [Permissions and releases](shipping.md) | Plugins, capabilities, testing, packaging, signing and updates |
+| [Choosing and using plugins](plugins.md) | Official catalog, install and register, scopes, target support, troubleshooting |
+| [Writing plugins](plugin-development.md) | Rust crate and JS bindings, command permissions, lifecycle hooks, native mobile integration |
+| [Permissions and releases](shipping.md) | Capabilities, testing, packaging, signing and updates |
 
 ## Architecture decisions
 

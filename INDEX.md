@@ -2,7 +2,7 @@
 
 | Domain | Covers | Entry point |
 |---|---|---|
-| `tauri` | Tauri v2, Electron alternative, Rust and webviews, Vue/Vite/Nuxt, desktop and mobile, IPC, commands, events, channels, plugins, capabilities, packaging, updater | [tauri/README.md](knowledge/tauri/README.md) |
+| `tauri` | Tauri v2, Electron alternative, Rust and webviews, Vue/Vite/Nuxt, desktop and mobile, IPC, commands, events, channels, official plugins (Dialog, FS, Store, SQL, Opener, Shell), plugin development, permissions and scopes, capabilities, packaging, updater | [tauri/README.md](knowledge/tauri/README.md) |
 | `rust` | Rust language, ownership and borrowing, lifetimes, types, traits, errors, iterators, patterns, async/concurrency, Cargo/tooling, unsafe/FFI, edition 2024, release tracking, crate discovery | [rust/README.md](knowledge/rust/README.md) |
 | `sql` | SQL basics, joins, aggregates, CTEs, windows, schema design, indexes, transactions, SQLite, STRICT tables, PRAGMAs, WAL, extensions (FTS5, R*Tree, ICU, Vec1), SQLite in Rust/Python/JavaScript/Go | [sql/README.md](knowledge/sql/README.md) |
 | `git` | Git, Conventional Commits, commit types and scopes, breaking changes, footers, semantic versioning, commit tooling | [git/README.md](knowledge/git/README.md) |
