@@ -64,9 +64,18 @@ Reference when needed:
 - [The Cargo Book](https://doc.rust-lang.org/cargo/)
 - [The Clippy Book](https://doc.rust-lang.org/clippy/)
 - [The Rust Edition Guide](https://doc.rust-lang.org/edition-guide/)
-- [Rust Release Notes](https://doc.rust-lang.org/stable/releases.html)
+
+Tracking changes:
+
+- [Rust Blog](https://blog.rust-lang.org/) — official announcements, including release posts and newly stabilized features.
+- [releases.rs](https://releases.rs/) — detailed community-maintained changelog with per-version pages, stable/beta/nightly versions, and ongoing stabilization PRs.
+- [Rust Release Notes](https://doc.rust-lang.org/stable/releases.html) — the official canonical release notes.
+
+Finding crates:
+
 - [docs.rs](https://docs.rs/) — latest documentation for crates.
 - [lib.rs](https://lib.rs/) — crate discovery and alternatives.
+- [Awesome Rust](https://github.com/rust-unofficial/awesome-rust) — large community-curated index of Rust applications, tools, libraries, and resources. Use its table of contents or GitHub search rather than reading it end to end; verify a candidate's current API and activity with docs.rs/lib.rs.
 
 Additional high-value sources:
 

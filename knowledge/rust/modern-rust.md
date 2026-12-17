@@ -1,7 +1,7 @@
 # Modern Rust and edition 2024
 
 > Last verified: 2026-12-17 · Applies to: Rust 1.100.1 (2024 edition) · Status: verified
-> Sources: [The Rust Edition Guide](https://doc.rust-lang.org/edition-guide/), [Rust Release Notes](https://doc.rust-lang.org/stable/releases.html), [The Book: editions](https://doc.rust-lang.org/book/appendix-05-editions.html)
+> Sources: [The Rust Edition Guide](https://doc.rust-lang.org/edition-guide/), [Rust Release Notes](https://doc.rust-lang.org/stable/releases.html), [The Book: editions](https://doc.rust-lang.org/book/appendix-05-editions.html), [Rust Blog](https://blog.rust-lang.org/), [releases.rs](https://releases.rs/)
 
 Verified on `rustc 1.100.1` and `cargo 1.100.1`. Examples assume the 2024
 edition. Using a newer feature raises the minimum supported Rust version
@@ -159,6 +159,21 @@ fn parse_all(nums: &mut Vec<u32>, strings: &[&str]) -> Result<(), std::num::Pars
 The closure runs if the guard is dropped normally. `dismiss` returns the wrapped
 value without running it. Do not place blocking or panicking work in the closure.
 
+## Tracking new features
+
+- The [Rust Blog](https://blog.rust-lang.org/) publishes release announcements
+  and posts summarizing newly stabilized features. Start there for a new
+  release.
+- [releases.rs](https://releases.rs/) gives a detailed changelog per version,
+  current stable/beta/nightly versions, and ongoing stabilization PRs. Items
+  under ongoing stabilization are not yet stable; wait for a release.
+- The [official release notes](https://doc.rust-lang.org/stable/releases.html)
+  are the canonical per-version list. Use them to verify a feature and its
+  stabilization version.
+- The table above was built from the edition guide and official release notes.
+  When you learn about something newer, verify it on stable and then update the
+  table.
+
 ## Guidance
 
 - New syntax is optional. Prefer the clearer form, not the newest form.
@@ -173,6 +188,8 @@ value without running it. Do not place blocking or panicking work in the closure
 
 - [The Rust Edition Guide](https://doc.rust-lang.org/edition-guide/)
 - [Rust Release Notes](https://doc.rust-lang.org/stable/releases.html)
+- [Rust Blog](https://blog.rust-lang.org/)
+- [releases.rs](https://releases.rs/)
 - [Rust 1.85 and Rust 2024 announcement](https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/)
 - [Rust 1.88 release notes: let chains](https://blog.rust-lang.org/2025/06/26/Rust-1.88.0/)
 - [Rust 1.100 release notes](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/)

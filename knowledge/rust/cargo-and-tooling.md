@@ -1,7 +1,7 @@
 # Cargo and tooling
 
 > Last verified: 2026-12-17 · Applies to: Rust 1.100.1 (2024 edition) · Status: verified
-> Sources: [The Cargo Book](https://doc.rust-lang.org/cargo/), [The Clippy Book](https://doc.rust-lang.org/clippy/), [The Book: Cargo](https://doc.rust-lang.org/book/ch14-00-more-about-cargo.html), [rustfmt](https://rust-lang.github.io/rustfmt/), [docs.rs](https://docs.rs/), [lib.rs](https://lib.rs/)
+> Sources: [The Cargo Book](https://doc.rust-lang.org/cargo/), [The Clippy Book](https://doc.rust-lang.org/clippy/), [The Book: Cargo](https://doc.rust-lang.org/book/ch14-00-more-about-cargo.html), [rustfmt](https://rust-lang.github.io/rustfmt/), [docs.rs](https://docs.rs/), [lib.rs](https://lib.rs/), [Awesome Rust](https://github.com/rust-unofficial/awesome-rust)
 
 ## Choosing dependencies
 
@@ -14,6 +14,10 @@
   feature flags, and MSRV before adding a crate. Use [docs.rs](https://docs.rs/)
   for API documentation and [lib.rs](https://lib.rs/) for discovery and
   alternatives.
+- For a broad starting point, [Awesome Rust](https://github.com/rust-unofficial/awesome-rust)
+  is a large community-curated index of Rust applications, tools, libraries,
+  and resources. Use its table of contents or search rather than reading it end
+  to end, then verify a candidate's current API and activity.
 - Prefer flexible version requirements such as `"1"` or `"1.2"` over pinning an
   exact patch. Applications should commit `Cargo.lock`; libraries should decide
   according to their release process, and CI can verify with `--locked`.
