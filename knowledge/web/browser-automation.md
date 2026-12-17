@@ -7,7 +7,8 @@ Both libraries drive a real browser. Playwright includes a test runner and
 cross-browser support; Puppeteer is a browser-automation library with its own
 focus. Use Playwright for end-to-end test suites; use Puppeteer for
 Chrome-centric automation, screenshots, PDFs, scraping, or browser-specific
-performance work.
+performance work. For fast unit/component tests, use Vitest with Vue Test
+Utils instead; see [testing.md](testing.md).
 
 ## Playwright
 
@@ -30,7 +31,7 @@ test('adds a todo', async ({ page }) => {
 })
 ```
 
-# Convenience commands
+## Convenience commands
 
 ```bash
 npm init playwright@latest

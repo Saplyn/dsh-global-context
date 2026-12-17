@@ -135,6 +135,8 @@ beforeEach(() => {
   or dependencies at the boundary rather than mocking Pinia internals.
 - Tests for stores that use SSR should verify both server-created state and
   client hydration behavior.
+- For Vitest configuration and component-mounting patterns, see
+  [testing.md](testing.md).
 
 ## Plugins, persistence, and reset
 

@@ -135,8 +135,16 @@ const double = computed(() => count.value * 2)
 The official scaffolding is `npm create vue@latest`; new Vue projects typically
 use Vite for dev server, HMR, and production builds. For a full-stack app with
 routes on the server, SSR, or SEO needs, choose Nuxt instead of assembling those
-pieces by hand. Vite-specific configuration is not covered in this first pass;
-see the follow-up list in the domain README.
+pieces by hand.
+
+- Vite is the default dev server/build tool; see [vite.md](vite.md) for config
+  and environment variables.
+- Type checking is separate from Vite: run `vue-tsc --noEmit`. At verification,
+  Nuxt's docs still use TypeScript 6 with `vue-tsc` because `vue-tsc` is not yet
+  compatible with TypeScript 7; see [typescript.md](typescript.md).
+- Nuxt UI can be used in a plain Vue app through its Vite plugin; see
+  [nuxt-ui.md](nuxt-ui.md).
+- Component tests use Vitest + Vue Test Utils; see [testing.md](testing.md).
 
 ## Sources
 

@@ -132,10 +132,19 @@ const { data, pending, error, refresh } = await useFetch('/api/items', {
   version compatibility before adding it.
 - Use `app.config.ts` for app-level defaults that are safe to expose on both
   sides; use `nuxt.config.ts` for build and module configuration.
-- ESM and TypeScript are expected; Nuxt 4 generates a TypeScript configuration.
-  Keep type checking in CI.
+- Nuxt uses Vite by default to build the app; prefer Nuxt's config/module hooks
+  over adding an independent Vite pipeline. See [vite.md](vite.md).
+- Nuxt 4 generates TypeScript configuration and types. It does not type-check
+  by default; run `npx nuxt typecheck` or enable `typescript.typeCheck`. At
+  verification, install `vue-tsc` with `typescript@6`: Nuxt's docs state that
+  `vue-tsc` is not yet compatible with TypeScript 7. See the
+  [Nuxt TypeScript guide](https://nuxt.com/docs/guide/concepts/typescript) and
+  [typescript.md](typescript.md).
+- Nuxt UI is a Tailwind-based component library for Nuxt and Vue; see
+  [nuxt-ui.md](nuxt-ui.md).
 - Use `@nuxt/test-utils` for unit/integration tests and Playwright for browser
-  E2E. Keep test data isolated from the real API and database.
+  E2E. Keep test data isolated from the real API and database. See
+  [testing.md](testing.md).
 - Nuxt 4.7 can opt into Nitro v3 by installing `nitro` as a dependency. It is
   highly experimental and intended as a preview of Nuxt 5; use a branch and do
   not ship it casually. Nuxt 4.7 also adds experimental WebMCP support, dev
@@ -157,3 +166,4 @@ const { data, pending, error, refresh } = await useFetch('/api/items', {
 - [Nuxt 4.7 release](https://nuxt.com/blog/v4-7)
 - [Nuxt data fetching](https://nuxt.com/docs/getting-started/data-fetching)
 - [Nuxt directory structure](https://nuxt.com/docs/guide/directory-structure/app)
+- [Nuxt TypeScript guide](https://nuxt.com/docs/guide/concepts/typescript)

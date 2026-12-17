@@ -19,6 +19,27 @@ built-in tools are a good fit.
 At verification, Node 26 was the LTS line (26.15.0); Node 27 was alpha. The
 local toolchain was Node 26.13.1, npm 11.20.0, Bun 1.4.4, and Deno 2.9.8.
 
+## Local Node versions (fnm)
+
+On this machine Node versions are managed with [fnm](https://github.com/Schniz/fnm) 1.39.0. zsh evaluates
+`fnm env --use-on-cd --version-file-strategy=recursive`, so an interactive
+shell can switch versions from `.node-version` / `.nvmrc` files, searching
+parent directories. The active/default version at verification was v26.13.1;
+`fnm list` also showed v26.15.0 (`lts-latest`) and v27 alpha builds.
+
+- Check the active version with `fnm current` and available versions with
+  `fnm list`.
+- Switch with `fnm use <version>`; set the default with
+  `fnm default <version>`.
+- For a one-off command, use
+  `fnm exec --using=<version> -- <command>`.
+- Agent and other non-interactive shells may not run the zsh on-cd hook.
+  Explicitly check or select the project's Node version before installing
+  packages or running scripts.
+- `node` and `npm` follow the active fnm version. Do not assume the system
+  Node is the project's Node; check `package.json` `engines.node`, version
+  files, and the project's CI configuration.
+
 ## Modules
 
 - New code should generally use ES modules (`import` / `export`).
