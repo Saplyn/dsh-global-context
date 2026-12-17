@@ -23,6 +23,7 @@ official documentation and links to it.
 - Icons, animation, or diagrams: [icones.md](icones.md),
   [animejs.md](animejs.md), [mermaid.md](mermaid.md).
 - SQLite from Node/Bun/Deno: [sqlite-javascript.md](../sql/sqlite-javascript.md).
+- Packaging a frontend for desktop or mobile: [Tauri setup](../tauri/setup.md).
 
 ## Stack map
 

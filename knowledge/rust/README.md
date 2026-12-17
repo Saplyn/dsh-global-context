@@ -16,6 +16,7 @@ target the 2024 edition.
   [types-and-values.md](types-and-values.md), [patterns.md](patterns.md).
 - Unsafe or FFI: [unsafe-and-ffi.md](unsafe-and-ffi.md) and the Nomicon.
 - Edition or version questions: [modern-rust.md](modern-rust.md).
+- Native apps with a web UI: [Tauri](../tauri/README.md) and [Rust commands](../tauri/ipc.md).
 - Database work with SQLite: [sqlite-rust.md](../sql/sqlite-rust.md) for SQLx and rusqlite.
 
 ## Topic index
