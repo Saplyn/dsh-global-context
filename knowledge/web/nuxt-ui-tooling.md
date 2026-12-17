@@ -38,12 +38,15 @@ skill doesn't require installing it. Check client support separately.
 
 - **Ask** is the site’s interactive chat. The site home and Theme Studio show
   the button on desktop. Use that UI for natural-language help while designing.
-  The control is verified; a completed browser chat response was not tested.
+  A user-provided browser capture showed a complete SSE-style response:
+  composable search and documentation lookup, then streamed answer text and
+  a `[DONE]` marker. That confirms the browser flow worked in that capture.
 - **The browser chat route is not the public integration.** A plain terminal
   POST with an empty JSON body to the site's `/api/ai` returned HTTP 403.
-  That reproduces a direct-request failure without establishing the cause of
-  another session's 4xx or showing that browser Ask is down. Don't depend on
-  the site's internal chat route from scripts.
+  The successful browser request included a human-verification header. The
+  requests also differed in other ways, so this doesn't isolate the exact
+  reason for the 403. Don't replay or store browser verification values or
+  rely on this internal route from scripts.
 - **MCP is the supported programmatic integration.** Connect a Streamable HTTP
   MCP client to `https://ui.nuxt.com/mcp`. A plain GET returned HTTP 405;
   a JSON-RPC `initialize` POST with the appropriate MCP headers returned HTTP
