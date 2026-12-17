@@ -22,6 +22,7 @@ official documentation and links to it.
   [browser-automation.md](browser-automation.md) for browser automation and E2E.
 - Icons, animation, or diagrams: [icones.md](icones.md),
   [animejs.md](animejs.md), [mermaid.md](mermaid.md).
+- SQLite from Node/Bun/Deno: [sqlite-javascript.md](../sql/sqlite-javascript.md).
 
 ## Stack map
 
@@ -175,7 +176,8 @@ These are deliberate follow-ups rather than hidden gaps:
 
 - JavaScript language fundamentals and MDN/web-platform basics
 - Browser platform: HTML/CSS, DOM, Web APIs, accessibility, security, performance
-- Back-end frameworks, databases, authentication, and deployment
+- Back-end frameworks, general databases beyond SQLite, authentication, and
+  deployment (SQL/SQLite is covered in the [SQL domain](../sql/README.md))
 - Advanced Vite plugin development and build/performance tuning
 - Deeper coverage of Nuxt modules/layers, Nuxt UI component patterns, Anime.js,
   Mermaid, Icones, and browser automation APIs

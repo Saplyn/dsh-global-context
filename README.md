@@ -14,8 +14,8 @@ small DSH skill; Git is the history. The local checkout is normally
 ## What it does
 
 - Stores project-agnostic notes about languages, libraries, tools, and
-  engineering practices. The current domains are Rust, web development, and Git
-  conventions.
+  engineering practices. The current domains are Rust, SQL/SQLite, web
+  development, and Git conventions.
 - Loads a small router (`AGENTS.md`) into every DSH session. The router tells
   the agent when to consult the notes and when it may write to them.
 - Provides a `/learn` skill. Ask the agent to learn something and it researches
@@ -117,6 +117,7 @@ The current domain notes are:
 | Domain | Notes |
 |---|---|
 | Rust | [Rust README](knowledge/rust/README.md) — language, ownership, errors, patterns, async, Cargo, unsafe, edition 2024, resources |
+| SQL / SQLite | [SQL README](knowledge/sql/README.md) — SQL fundamentals, design/indexing, SQLite, extensions (FTS5, R*Tree, Vec1), Rust/Python/JS/Go bindings |
 | Git | [Git README](knowledge/git/README.md) — Conventional Commits, commit types and scopes, breaking changes, footers, SemVer mapping |
 | Web development | [Web README](knowledge/web/README.md) — Vue/Nuxt, runtimes and packages, Vite, TypeScript, testing, Tailwind, Nuxt UI, browser automation, visuals |
 
