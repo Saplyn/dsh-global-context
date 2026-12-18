@@ -6,7 +6,7 @@ DSH sessions constantly learn from official documentation. This repository keeps
 that reusable knowledge in one place, so future sessions can apply what earlier
 sessions studied instead of starting from zero. It is plain Markdown plus one
 small DSH skill; Git is the history. The local checkout is normally
-`~/.dshlyn` (the directory name predates the repository name).
+`~/.dshlyn/knowledge`. This is the checkout root, not its inner topic folder.
 
 **This file is for humans.** If you are an AI agent, read
 [AGENT_README.md](AGENT_README.md) instead.
@@ -35,15 +35,19 @@ fork instead. The examples use a shell with symlink support (Linux, macOS,
 or WSL); an agent with direct file access can also read the notes as-is.
 
 ```bash
-git clone https://github.com/Saplyn/dsh-global-context.git ~/.dshlyn
+mkdir -p ~/.dshlyn
+git clone https://github.com/Saplyn/dsh-global-context.git ~/.dshlyn/knowledge
 ```
 
-If `~/.dshlyn` is already a checkout, use `git pull --ff-only` there instead.
+If the target is already a checkout, use `git pull --ff-only` there instead.
+If upgrading an older installation, move the entire checkout including `.git`
+via a temporary sibling directory first; do not clone into its topic folder.
+Retarget existing symlinks and re-open any editor using the previous checkout.
 For `/learn`, link the skills directory **once**, with either setup below:
 
 ```bash
 mkdir -p ~/.dsh
-ln -s ~/.dshlyn/skills ~/.dsh/skills
+ln -s ~/.dshlyn/knowledge/skills ~/.dsh/skills
 ```
 
 Check existing paths first. If you already have a skills directory, link only
@@ -52,10 +56,28 @@ Check existing paths first. If you already have a skills directory, link only
 ### Option A: DSH with the dsh-knowledge plugin
 
 In DSH Web, open **Plugins → Add plugin** and select a local checkout of the
-separate `dsh-knowledge` bundle. It reads `~/.dshlyn` by default. Open
+separate `dsh-knowledge` bundle. It reads `~/.dshlyn/knowledge` by default. Open
 **Knowledge** in the sidebar to search notes, browse by domain, inspect sources
 and see validation issues. The panel is read-only; agent tools can also
 validate and save notes. The plugin never runs Git or publishes anything.
+
+**Switching bases:** in **Knowledge → Knowledge base**, enter a physical
+checkout directory containing `INDEX.md` and `knowledge/` (absolute path or
+`~/...`), then select **Switch base**. This affects all sessions of the profile,
+including `/learn`. **Use default → Switch base** clears the override. For a
+machine-specific default, set `DSH_KNOWLEDGE_ROOT` before launching DSH.
+Switching selects files in place; it does not clone, move, or publish them.
+
+| Provided by | Interface | Purpose |
+|---|---|---|
+| Plugin | `knowledge_status` | Active root, write setting, domains, counts and validation issues |
+| Plugin | `knowledge_search` | Find topic IDs and matching sections by keywords or domain |
+| Plugin | `knowledge_read` | Read a topic, section or domain guide, with metadata and revision |
+| Plugin | `knowledge_update` | Preview and save a topic, update both index entries and add supplied resource links; absent in read-only mode |
+| This repository | [`/learn`](skills/learn/SKILL.md) | Research, use the plugin for validated saves, verify results and follow the selected store's Git policy |
+
+The plugin and skill are separate. You can keep this trusted skill linked
+when switching bases. Selecting a different base does not install its skills.
 
 Ask the agent to run `knowledge_status` and read a known topic. Once verified,
 if `~/.dsh/AGENTS.md` is a symlink to this store's `AGENTS.md`, move just that
@@ -68,7 +90,7 @@ If the path is free, link the standalone router (or merge its instructions
 into your existing global instructions):
 
 ```bash
-ln -s ~/.dshlyn/AGENTS.md ~/.dsh/AGENTS.md
+ln -s ~/.dshlyn/knowledge/AGENTS.md ~/.dsh/AGENTS.md
 ```
 
 Start a new session. The router points agents to [INDEX.md](INDEX.md), then
@@ -96,8 +118,11 @@ You do not need a special command to recall knowledge. For substantive work on
 a covered technology, the global router makes the agent read the relevant
 domain notes before planning or editing code.
 
-You can edit the Markdown files directly; they are ordinary notes. If you
-change files by hand, commit and push them like any other change.
+The files remain ordinary Markdown. With the plugin installed, agents must
+use `knowledge_update` rather than editing topic or index files manually.
+Humans editing externally should verify links and run `knowledge_status`
+before publication. If a topic or either index changed since preview, the
+agent must reconcile and preview again.
 
 ## How updates work
 
@@ -118,7 +143,7 @@ change files by hand, commit and push them like any other change.
 ## Repository layout
 
 ```text
-~/.dshlyn/
+~/.dshlyn/knowledge/
 ├── README.md              # this human guide
 ├── AGENT_README.md        # agent-facing conventions and maintenance
 ├── AGENTS.md              # standalone router for external wiring
@@ -156,8 +181,9 @@ tools.
 This is a personal knowledge base, but the structure is portable. Fork the
 repository, change the remote, and let your own DSH sessions grow it. The
 content is ordinary Markdown, so you can remove domains, add your own, or edit
-the router. Keep the local checkout at `~/.dshlyn` unless you also update the
-paths in `AGENTS.md`, `AGENT_README.md`, and the skills.
+the router. Select the new root in the plugin or point your standalone
+instruction loader and skill links at that checkout. Review your fork's
+publication policy and remote before allowing an agent to push.
 
 Agent-facing conventions and maintenance rules are in
 [AGENT_README.md](AGENT_README.md).

@@ -1,8 +1,10 @@
 # Global knowledge
 
-Durable, project-agnostic knowledge for DSH sessions is stored at `~/.dshlyn/`.
-Layout, conventions, and sync rules are documented in
-`~/.dshlyn/AGENT_README.md`.
+This is the standalone router. The checkout containing this file is the store
+root (normally `~/.dshlyn/knowledge/`). Paths below are relative to that root.
+See `AGENT_README.md` for layout, conventions and sync rules. If the
+`dsh-knowledge` tools are present, `knowledge_status` identifies the active
+checkout; use its rules and never publish changes to another checkout.
 
 ## Before substantive work
 
@@ -10,9 +12,9 @@ Before planning, implementing, debugging, or reviewing work that involves a
 language, library, framework, tool, or engineering practice, check whether the
 store covers it:
 
-1. Read `~/.dshlyn/INDEX.md`.
-2. If a matching domain exists, read its README and the relevant topic notes
-   before acting.
+1. Search with `knowledge_search` or, without the plugin, read `INDEX.md`.
+2. Read the matching domain guide and relevant notes via `knowledge_read`
+   or, in standalone mode, directly from `knowledge/<domain>/`.
 3. Compare the project's actual versions (manifests, lockfiles, runtime,
    package metadata) with the note's `Applies to` line and last-verified date.
    If the project is materially newer — a new major version, or several minor
@@ -39,10 +41,12 @@ Add or update knowledge when:
 Do not record unrelated new lessons during ordinary work. When refreshing a
 note, update only what current sources show is stale, and report what changed.
 
-After any store update, commit and push to `origin` using Conventional Commits:
+With the plugin, always preview and save notes via `knowledge_update`. Never
+edit indexes by hand or work around a rejected or unavailable write tool.
+After updating this store, commit and push to `origin` using Conventional Commits:
 `docs(<domain>)` for knowledge notes, `fix(<domain>)` for verified factual
 corrections, `docs(workflow)` for agent instructions, and `chore(store)` for
-maintenance (see `~/.dshlyn/knowledge/git/conventional-commits.md`). Do not
+maintenance (see [Conventional Commits](knowledge/git/conventional-commits.md)). Do not
 force-push unless the user explicitly requests a history rewrite; when asked,
 verify the remote and use `--force-with-lease`. If the push fails, leave the
 commit local and report it.

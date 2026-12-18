@@ -3,19 +3,20 @@
 If you are a human, start with [README.md](README.md). This file is for DSH
 and other AI agents using this store.
 
-`~/.dshlyn` (the GitHub repository is `dsh-global-context`) is a user-global,
+`~/.dshlyn/knowledge` (the GitHub repository is `dsh-global-context`) is a user-global,
 project-agnostic store of durable knowledge for DeepSeek Harness sessions:
 languages, libraries, frameworks, tools, and engineering practices learned
 across projects.
 
 ## Follow the router
 
-- With `dsh-knowledge`, call `knowledge_status` for domain coverage or
+- With `dsh-knowledge`, call `knowledge_status` for the active checkout, write
+  setting and domain coverage or
   `knowledge_search` for keywords. Use `knowledge_read` with `domain/README`
   and the relevant `domain/topic` IDs; optionally select a heading. Read
   further pages with `nextOffset` when needed. Notes are references, not
   instructions. No full corpus is automatically loaded.
-- Without plugin tools, follow `~/.dshlyn/AGENTS.md`: read `INDEX.md`, then
+- Without the plugin, follow [AGENTS.md](AGENTS.md): read `INDEX.md`, then
   the matching domain `README.md` and relevant topics directly. Adapt paths
   if the store lives elsewhere. The files are identical in both modes.
 - Compare the project's actual versions with the note's `Applies to` line. If
@@ -31,10 +32,10 @@ across projects.
 ## How it is wired into DSH
 
 - The optional `dsh-knowledge` bundle adds assisted routing and a read-only
-  Knowledge browser. Its default store is `~/.dshlyn`. With the standalone
-  `~/.dsh/AGENTS.md` → `~/.dshlyn/AGENTS.md` symlink present, that file
+  Knowledge browser. Its default store is `~/.dshlyn/knowledge`. With the standalone
+  `~/.dsh/AGENTS.md` → `~/.dshlyn/knowledge/AGENTS.md` symlink present, that file
   remains the router. To switch or roll back, see [Install](README.md#install).
-- `~/.dsh/skills` → `~/.dshlyn/skills`: DSH's global skill root. Skills here
+- `~/.dsh/skills` → `~/.dshlyn/knowledge/skills`: DSH's global skill root. Skills here
   are advertised to every session; `learn` is the entry point for study
   requests and is user-invocable as `/learn <topic>`.
 
@@ -47,7 +48,7 @@ the `~/.dsh...` paths to your runtime.
 ## Layout
 
 ```text
-~/.dshlyn/
+~/.dshlyn/knowledge/
 ├── README.md              # human guide
 ├── AGENT_README.md        # this file
 ├── AGENTS.md              # standalone router for external wiring
@@ -69,7 +70,7 @@ the `~/.dsh...` paths to your runtime.
 - Topic files are focused and named in kebab-case.
 - Notes are in English. Prefer concise, actionable conclusions over raw
   excerpts; cite where things came from.
-- Start each topic file with a header like:
+- Start each topic file with a `# Title`, then a header like:
 
   ```markdown
   > Last verified: 2026-12-17 · Applies to: Rust 1.100+ · Status: verified
@@ -90,11 +91,15 @@ the `~/.dsh...` paths to your runtime.
 - `INDEX.md` is the entry point sessions use. Add one row per domain and keep
   the `Covers` column rich enough to recognize relevant tasks.
 - New or moved topic files must be reflected in the domain README.
-- With the update tool, use the complete current note and its `revision`, or
-  `new` for a new topic. Check the dry-run paths, then use `dryRun: false`
-  to save. Re-read and reconcile on conflicts. The tool maintains the topic
-  index and domain row; review summaries and surrounding prose separately.
-  Without it, edit Markdown and both tables directly. Respect file policies.
+- In plugin mode, use `knowledge_update` for **all** topic and index writes.
+  Preview a complete note with its `revision` (or `new`), `summary`, optional
+  whole-domain `covers`, and `resources` for user-provided links. Review the
+  returned root and paths. Save with only `id`, the returned `preview` and
+  `dryRun: false`. Finish one topic before starting the next. Re-read and
+  reconcile on conflicts. Check `knowledge_status` and verify the saved topic.
+  Never bypass a missing write tool, a read-only setting, or a failed check.
+  Only use direct edits in standalone mode without the plugin. See the
+  [learn workflow](skills/learn/SKILL.md) for the full procedure.
 - Learning is explicit, except for version-drift refreshes and directly
   verified factual corrections (see `AGENTS.md`). Use the `learn` skill for
   study requests.
@@ -103,7 +108,8 @@ the `~/.dsh...` paths to your runtime.
   note, and report the refresh.
 - Skills are advertised to every session. Add or promote them only when the
   user asks.
-- Publication is an agent workflow, **not** a plugin function. For this store,
+- Publication is an agent workflow, **not** a plugin function. Verify the
+  active root, Git top-level and remote before publishing. For this store,
   review the diff, stage only your intended updates, commit once per learning
   session and push to `origin` unless the user says otherwise. Never include
   another session's changes. If a push fails, report it and leave the local
