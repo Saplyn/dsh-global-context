@@ -11,11 +11,12 @@ but makes the target OS and webview part of your compatibility matrix.
 
 | Topic | Use it for |
 |---|---|
-| [Project setup](setup.md) | Prerequisites, scaffolding, existing Vue/Vite or Nuxt apps, development vs packaged assets |
-| [Rust and frontend communication](ipc.md) | Commands, invoke, errors, shared state, events and channels |
-| [Choosing and using plugins](plugins.md) | Official catalog, install and register, scopes, target support, troubleshooting |
-| [Writing plugins](plugin-development.md) | Rust crate and JS bindings, command permissions, lifecycle hooks, native mobile integration |
-| [Permissions and releases](shipping.md) | Tauri v2 capabilities, permissions, testing, release build and bundle/signing notes; build only through the Tauri CLI because raw Cargo builds omit the production frontend feature and fall back to devUrl. |
+| [Project setup](setup.md) | Prerequisites, scaffolding, project structure, frontend/mobile integration and package versions |
+| [Rust and frontend communication](ipc.md) | Commands, invoke, events, channels, state and error handling |
+| [Choosing and using plugins](plugins.md) | Official catalog, support metadata, install/register/permissions and troubleshooting |
+| [Writing plugins](plugin-development.md) | Plugin scaffolding, identifiers, lifecycle, commands, permissions, platform support and mobile plugins |
+| [Permissions and releases](shipping.md) | Capabilities, permissions, mock/WebDriver tests and release builds; see delivery for packaging and signing |
+| [delivery.md](delivery.md) | Packaging formats, installers, code signing, app stores, CI and updater delivery |
 
 ## Architecture decisions
 
@@ -41,3 +42,7 @@ The [upgrade guide](https://v2.tauri.app/develop/updating-dependencies/) calls
 for matching major/minor versions of `tauri` and `@tauri-apps/api`, and exact
 versions for paired plugin crates and JS packages. Use v2 docs, not v1
 allowlist examples or the old `@tauri-apps/api/tauri` import.
+
+## Additional resources
+
+- [Tauri start guide](https://tauri.app/start/)
