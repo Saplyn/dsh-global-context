@@ -95,7 +95,7 @@ Local toolchain at verification: Node 26.13.1, npm 11.20.0, Bun 1.4.4, Deno
 | [runtime-and-packages.md](runtime-and-packages.md) | Node/Bun/Deno, npm/JSR, module format, TypeScript execution |
 | [vite.md](vite.md) | Vite 8 dev server, config, env, TypeScript, build, plugins |
 | [typescript.md](typescript.md) | Type modelling, narrowing, tsconfig, TypeScript 7 and tooling compatibility |
-| [vue.md](vue.md) | Vue 3 SFCs, reactivity, components, composables |
+| [vue.md](vue.md) | Vue overview, API styles, progressive usage, project tooling, current features and production rules |
 | [vue-router.md](vue-router.md) | Vue Router 5, guards, file-based routing, data loaders |
 | [pinia.md](pinia.md) | Stores, composition, SSR, testing |
 | [nuxt.md](nuxt.md) | Nuxt app structure, data fetching, server routes, rendering |
@@ -107,6 +107,10 @@ Local toolchain at verification: Node 26.13.1, npm 11.20.0, Bun 1.4.4, Deno
 | [animejs.md](animejs.md) | Anime.js animation, timelines, stagger, scope |
 | [icones.md](icones.md) | Icones/Iconify search, Vue/Nuxt/Tailwind usage, SSR and licensing |
 | [mermaid.md](mermaid.md) | Mermaid syntax, v13 migration, Vue integration, security |
+| [vue-ssr-production.md](vue-ssr-production.md) | SSR/SSG, hydration, performance, accessibility, security and production deployment |
+| [vue-reactivity.md](vue-reactivity.md) | Reactive state, ref/reactive, computed, watchers, cleanup, unwrapping and reactivity performance |
+| [vue-composables.md](vue-composables.md) | Composables, reactive inputs, cleanup, provide/inject, custom directives, plugins and testing |
+| [vue-components.md](vue-components.md) | SFCs, templates, props, events, v-model, slots, attributes, provide/inject, async and built-in components, lifecycle |
 
 ## High-frequency rules
 
