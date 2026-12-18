@@ -1,4 +1,4 @@
-# dsh-global-context
+# dsh-knowledge-notes
 
 A persistent, user-global knowledge base for DeepSeek Harness (DSH).
 
@@ -16,8 +16,9 @@ small DSH skill; Git is the history. The local checkout is normally
 - Stores project-agnostic notes about languages, libraries, tools, and
   engineering practices. The current domains are Rust, Tauri, SQL/SQLite, web
   development, and Git conventions.
-- Gives agents a choice of two ways to find notes: the optional `dsh-knowledge`
-  plugin or the standalone [router](AGENTS.md). Both keep the Markdown files
+- Gives agents a choice of two ways to find notes: the optional
+  [dsh-knowledge plugin](https://github.com/Saplyn/dsh-knowledge-plugin)
+  or the standalone [router](AGENTS.md). Both keep the Markdown files
   as the source of truth.
 - Provides a `/learn` skill. Ask the agent to learn something and it researches
   official sources, writes focused notes, updates the indexes, commits, and
@@ -36,7 +37,7 @@ or WSL); an agent with direct file access can also read the notes as-is.
 
 ```bash
 mkdir -p ~/.dshlyn
-git clone https://github.com/Saplyn/dsh-global-context.git ~/.dshlyn/knowledge
+git clone https://github.com/Saplyn/dsh-knowledge-notes.git ~/.dshlyn/knowledge
 ```
 
 If the target is already a checkout, use `git pull --ff-only` there instead.
@@ -55,8 +56,9 @@ Check existing paths first. If you already have a skills directory, link only
 
 ### Option A: DSH with the dsh-knowledge plugin
 
-In DSH Web, open **Plugins → Add plugin** and select a local checkout of the
-separate `dsh-knowledge` bundle. It reads `~/.dshlyn/knowledge` by default. Open
+Clone the [plugin repository](https://github.com/Saplyn/dsh-knowledge-plugin#install)
+separately from this notes checkout. In DSH Web, open **Plugins → Add plugin**
+and select the plugin directory. It reads `~/.dshlyn/knowledge` by default. Open
 **Knowledge** in the sidebar to search notes, browse by domain, inspect sources
 and see validation issues. The panel is read-only; agent tools can also
 validate and save notes. The plugin never runs Git or publishes anything.

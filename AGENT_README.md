@@ -1,9 +1,9 @@
-# Agent README — dsh-global-context
+# Agent README — dsh-knowledge-notes
 
 If you are a human, start with [README.md](README.md). This file is for DSH
 and other AI agents using this store.
 
-`~/.dshlyn/knowledge` (the GitHub repository is `dsh-global-context`) is a user-global,
+`~/.dshlyn/knowledge` (the GitHub repository is `dsh-knowledge-notes`) is a user-global,
 project-agnostic store of durable knowledge for DeepSeek Harness sessions:
 languages, libraries, frameworks, tools, and engineering practices learned
 across projects.
@@ -31,7 +31,7 @@ across projects.
 
 ## How it is wired into DSH
 
-- The optional `dsh-knowledge` bundle adds assisted routing and a read-only
+- The optional [dsh-knowledge bundle](https://github.com/Saplyn/dsh-knowledge-plugin) adds assisted routing and a read-only
   Knowledge browser. Its default store is `~/.dshlyn/knowledge`. With the standalone
   `~/.dsh/AGENTS.md` → `~/.dshlyn/knowledge/AGENTS.md` symlink present, that file
   remains the router. To switch or roll back, see [Install](README.md#install).
@@ -121,7 +121,7 @@ the `~/.dsh...` paths to your runtime.
 
 ## Remote and sync
 
-- Remote: `https://github.com/Saplyn/dsh-global-context.git` (public).
+- Notes remote: `https://github.com/Saplyn/dsh-knowledge-notes.git` (public).
 - Pull or rebase before a new learning session if the remote may have changed.
 - Do not rewrite pushed history unless the user explicitly requests a history
   rewrite. If the remote moved, reconcile before pushing. When asked to
