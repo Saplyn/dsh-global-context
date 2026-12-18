@@ -1,7 +1,7 @@
 # Tauri permissions, testing and releases
 
-> Last verified: 2026-12-17 · Applies to: Tauri 2.13 · Status: verified
-> Sources: [Capabilities](https://v2.tauri.app/security/capabilities/), [Permissions](https://v2.tauri.app/security/permissions/), [Tests](https://v2.tauri.app/develop/tests/), [Distribution](https://v2.tauri.app/distribute/), [Updater](https://v2.tauri.app/plugin/updater/)
+> Last verified: 2026-12-18 · Applies to: Tauri 2.13 · Status: verified
+> Sources: [Capabilities](https://v2.tauri.app/security/capabilities/), [Permissions](https://v2.tauri.app/security/permissions/), [Tests](https://v2.tauri.app/develop/tests/), [Distribution](https://v2.tauri.app/distribute/), [Updater](https://v2.tauri.app/plugin/updater/), [Tauri CLI reference](https://v2.tauri.app/reference/cli/)
 
 ## Review the native boundary
 
@@ -20,6 +20,33 @@
    see [AppManifest::commands](https://v2.tauri.app/security/capabilities/)
    and grant the resulting permissions deliberately. Validate arguments and
    enforce business rules in Rust even when the UI hides an action.
+
+## Build through the Tauri CLI
+
+- **Always build a Tauri app with its CLI** (`npm run tauri build`,
+  `bun run tauri build`, `cargo tauri build`, or the project's script that
+  wraps one of these). Never replace it with a hand-written
+  `cargo build --release`, `cargo build --profile ...`, or `cargo zigbuild`
+  command.
+- The CLI passes the production frontend feature that raw Cargo builds omit.
+  Observed command: `cargo build --profile=tauri --bins --features
+  tauri/custom-protocol`. Without `tauri/custom-protocol`, `dev` stays true,
+  `tauri::generate_context!` embeds no `frontendDist` assets, and the app
+  tries to load `build.devUrl` even when built with a release-like profile.
+  Symptom in the packaged app: a blank window saying
+  `Could not connect to localhost: Connection refused` while the dev server
+  is not running.
+- Cargo-only options go after `--`, e.g.
+  `tauri build --no-bundle -- --profile=tauri`. The CLI still supplies the
+  required feature. Verify a packaged build with the dev server stopped and
+  confirm the frontend assets are embedded (the binary grows by roughly the
+  frontend bundle size; dev-only builds are noticeably smaller).
+- Cross-compilation still needs the target and native linker/toolchain setup,
+  but do not bypass the CLI. For Windows GNU targets, `embed-resource` needs a
+  resource compiler; set `RC=/usr/bin/llvm-windres` when
+  `x86_64-w64-mingw32-windres` is absent, and include `WebView2Loader.dll`
+  next to a GNU-target `.exe` (GNU targets link it dynamically; MSVC links the
+  static loader).
 
 ## Test what ships
 

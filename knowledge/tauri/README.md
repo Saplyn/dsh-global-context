@@ -15,7 +15,7 @@ but makes the target OS and webview part of your compatibility matrix.
 | [Rust and frontend communication](ipc.md) | Commands, invoke, errors, shared state, events and channels |
 | [Choosing and using plugins](plugins.md) | Official catalog, install and register, scopes, target support, troubleshooting |
 | [Writing plugins](plugin-development.md) | Rust crate and JS bindings, command permissions, lifecycle hooks, native mobile integration |
-| [Permissions and releases](shipping.md) | Capabilities, testing, packaging, signing and updates |
+| [Permissions and releases](shipping.md) | Tauri v2 capabilities, permissions, testing, release build and bundle/signing notes; build only through the Tauri CLI because raw Cargo builds omit the production frontend feature and fall back to devUrl. |
 
 ## Architecture decisions
 
