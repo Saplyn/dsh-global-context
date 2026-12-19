@@ -33,7 +33,8 @@ claims when it matters.
 Add or update knowledge when:
 
 - the user explicitly asks to learn, study, research, or remember something
-  (use the `learn` skill);
+  (use the `learn` skill when the `dsh-knowledge` plugin is installed;
+  otherwise follow `AGENT_README.md`);
 - a version refresh is required by step 3 above; or
 - a note is directly contradicted by current code or an authoritative source
   (correct that specific error).

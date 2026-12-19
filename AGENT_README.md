@@ -23,7 +23,8 @@ across projects.
   the project is materially newer (a new major version or several minor
   releases), check the current official docs and refresh stale notes before
   relying on them.
-- Learning requests go through the `learn` skill. Other new knowledge is only
+- With the plugin installed, learning requests go through its `learn` skill;
+  without the plugin, follow this file manually. Other new knowledge is only
   added on explicit request; version refreshes and directly verified factual
   corrections are the exceptions.
 - Store only reusable, project-agnostic knowledge. Never store secrets,
@@ -35,9 +36,10 @@ across projects.
   Knowledge browser. Its default store is `~/.dshlyn/knowledge`. With the standalone
   `~/.dsh/AGENTS.md` → `~/.dshlyn/knowledge/AGENTS.md` symlink present, that file
   remains the router. To switch or roll back, see [Install](README.md#install).
-- `~/.dsh/skills` → `~/.dshlyn/knowledge/skills`: DSH's global skill root. Skills here
-  are advertised to every session; `learn` is the entry point for study
-  requests and is user-invocable as `/learn <topic>`.
+- The optional bundle also supplies the `learn` skill, user-invocable as
+  `/learn <topic>`. It is a bundled skill, so a project, custom, or user skill
+  named `learn` overrides it. This store no longer carries its own skill copy;
+  see [Install](README.md#install) for migration.
 
 `AGENT_README.md` (this file), the human `README.md`, and `INDEX.md` are
 reference material; they are not loaded into sessions automatically. The
@@ -53,13 +55,10 @@ the `~/.dsh...` paths to your runtime.
 ├── AGENT_README.md        # this file
 ├── AGENTS.md              # standalone router for external wiring
 ├── INDEX.md               # domain → location map
-├── knowledge/
-│   └── <domain>/
-│       ├── README.md      # scope, topic index, related links
-│       └── <topic>.md     # focused, curated notes
-└── skills/
-    ├── learn/SKILL.md     # research → notes → index → commit → push
-    └── <procedure>/SKILL.md   # promoted procedural skills (on request)
+└── knowledge/
+    └── <domain>/
+        ├── README.md      # scope, topic index, related links
+        └── <topic>.md     # focused, curated notes
 ```
 
 ## Note conventions
@@ -99,15 +98,16 @@ the `~/.dsh...` paths to your runtime.
   reconcile on conflicts. Check `knowledge_status` and verify the saved topic.
   Never bypass a missing write tool, a read-only setting, or a failed check.
   Only use direct edits in standalone mode without the plugin. See the
-  [learn workflow](skills/learn/SKILL.md) for the full procedure.
+  plugin's [learn skill](https://github.com/Saplyn/dsh-knowledge-plugin/blob/main/skills/learn/SKILL.md)
+  for the full procedure.
 - Learning is explicit, except for version-drift refreshes and directly
   verified factual corrections (see `AGENTS.md`). Use the `learn` skill for
   study requests.
 - Before relying on a note whose library or tool version is materially newer
   in the current project, check the current official docs, refresh the stale
   note, and report the refresh.
-- Skills are advertised to every session. Add or promote them only when the
-  user asks.
+- Skills belong to the plugin, not this store; add or promote them only when
+  the user asks.
 - Publication is an agent workflow, **not** a plugin function. Verify the
   active root, Git top-level and remote before publishing. For this store,
   review the diff, stage only your intended updates, commit once per learning
@@ -133,8 +133,9 @@ the `~/.dsh...` paths to your runtime.
 
 - If your host can load global instruction files, point it at `AGENTS.md` or
   copy its rules. The `learn` skill is DSH-specific; other agents can follow
-  [skills/learn/SKILL.md](skills/learn/SKILL.md) manually if they have
-  equivalent tools.
+  the plugin's
+  [SKILL.md](https://github.com/Saplyn/dsh-knowledge-plugin/blob/main/skills/learn/SKILL.md)
+  manually if they have equivalent tools.
 - The knowledge files are plain Markdown. Read `INDEX.md` first, then the
   relevant domain README and topic notes.
 - The write rules still apply: learn/refresh only under the user's rules, do
